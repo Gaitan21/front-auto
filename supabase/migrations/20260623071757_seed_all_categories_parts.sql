@@ -1,0 +1,388 @@
+-- =====================================================
+-- SEED PIÈCES COMPLÈTES — toutes catégories couvertes
+-- Photos Pexels pertinentes par catégorie
+-- =====================================================
+
+INSERT INTO public.parts (seller_id, vehicle_ids, category_id, titre, description, etat, reference_oem, prix, prix_compare, stock, photos, ville, localisation, garantie_mois, vues, slug, statut)
+SELECT
+  s.seller_id::uuid,
+  ARRAY[]::uuid[],
+  c.id,
+  s.titre, s.description,
+  s.etat::public.part_condition,
+  s.reference_oem,
+  s.prix::numeric, s.prix_compare::numeric,
+  s.stock::integer, s.photos::text[],
+  s.ville, s.localisation,
+  s.garantie_mois::integer, s.vues::integer,
+  s.slug, 'published'
+FROM (VALUES
+
+-- ======== FREINAGE (5 pièces) ========
+('d0000000-0000-0000-0000-000000000001','freinage',
+  'Disques de frein avant Renault Clio III',
+  'Paire de disques de frein avant pour Renault Clio III 1.5 dCi. Diamètre 280mm. Peu usés, 40 000 km.',
+  'bon','7701207839','45.00','65.00','2',
+  ARRAY['https://images.pexels.com/photos/3807517/pexels-photo-3807517.jpeg?auto=compress&cs=tinysrgb&w=800',
+        'https://images.pexels.com/photos/4480505/pexels-photo-4480505.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Lyon','69','1','89','disques-frein-av-clio-iii'),
+
+('d0000000-0000-0000-0000-000000000002','freinage',
+  'Maître-cylindre frein Peugeot 308',
+  'Maître-cylindre de frein complet pour Peugeot 308 I. Testé, aucune fuite.',
+  'bon','4601F9','85.00','120.00','1',
+  ARRAY['https://images.pexels.com/photos/3807517/pexels-photo-3807517.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Paris','75','2','112','maitre-cylindre-308'),
+
+('d0000000-0000-0000-0000-000000000003','freinage',
+  'Étrier frein arrière gauche BMW E90',
+  'Étrier de frein arrière gauche pour BMW Série 3 E90. Remis en état, pistons neufs.',
+  'bon','34216789312','95.00','140.00','1',
+  ARRAY['https://images.pexels.com/photos/4480505/pexels-photo-4480505.jpeg?auto=compress&cs=tinysrgb&w=800',
+        'https://images.pexels.com/photos/3807517/pexels-photo-3807517.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Mérignac','33','2','67','etrier-ar-g-e90'),
+
+('d0000000-0000-0000-0000-000000000001','freinage',
+  'Pompe de frein ABS — VW Golf V',
+  'Groupe hydraulique ABS pour VW Golf V 1.9 TDI. Testée, fonctionnelle.',
+  'correct','1K0614517','150.00','220.00','1',
+  ARRAY['https://images.pexels.com/photos/3807517/pexels-photo-3807517.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Lyon','69','1','43','groupe-abs-golf-v'),
+
+('d0000000-0000-0000-0000-000000000002','freinage',
+  'Kit mâchoires frein à main Citroën C3',
+  'Kit mâchoires de frein à main pour Citroën C3 I. Neuf de dépose.',
+  'bon','4242H0','28.00',NULL,'3',
+  ARRAY['https://images.pexels.com/photos/4480505/pexels-photo-4480505.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Paris','75','0','34','machoires-frein-main-c3'),
+
+-- ======== SUSPENSION (5 pièces) ========
+('d0000000-0000-0000-0000-000000000002','suspension',
+  'Triangle de suspension avant gauche Peugeot 207',
+  'Triangle inférieur avant gauche pour Peugeot 207 1.4 HDi. Bras en bon état, pas de jeu.',
+  'bon','3521H2','55.00','80.00','1',
+  ARRAY['https://images.pexels.com/photos/3806282/pexels-photo-3806282.jpeg?auto=compress&cs=tinysrgb&w=800',
+        'https://images.pexels.com/photos/4480505/pexels-photo-4480505.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Paris','75','2','78','triangle-av-g-207'),
+
+('d0000000-0000-0000-0000-000000000003','suspension',
+  'Rotule de direction Renault Mégane II',
+  'Rotule de direction gauche pour Renault Mégane II. Dépose récente, jeu nul.',
+  'bon','7701478226','22.00','35.00','2',
+  ARRAY['https://images.pexels.com/photos/3806282/pexels-photo-3806282.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Mérignac','33','1','91','rotule-dir-megane-ii'),
+
+('d0000000-0000-0000-0000-000000000001','suspension',
+  'Amortisseur avant droit Audi A4 B8',
+  'Amortisseur avant droit pour Audi A4 B8 2.0 TDI. 80 000 km, fonctionne parfaitement.',
+  'bon','8K0413031','110.00','160.00','1',
+  ARRAY['https://images.pexels.com/photos/3806282/pexels-photo-3806282.jpeg?auto=compress&cs=tinysrgb&w=800',
+        'https://images.pexels.com/photos/4480505/pexels-photo-4480505.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Lyon','69','3','145','amortisseur-av-d-a4-b8'),
+
+('d0000000-0000-0000-0000-000000000002','suspension',
+  'Silent bloc bras avant Volkswagen Passat',
+  'Jeu de silentblocs pour bras de suspension avant VW Passat. Caoutchouc sain.',
+  'correct','3B0407182','18.00',NULL,'4',
+  ARRAY['https://images.pexels.com/photos/3806282/pexels-photo-3806282.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Paris','75','0','29','silentbloc-passat'),
+
+('d0000000-0000-0000-0000-000000000003','suspension',
+  'Ressort de suspension arrière Renault Clio III',
+  'Ressort hélicoïdal arrière pour Clio III. Côté gauche. Hauteur conforme, pas de casse.',
+  'bon','7701473298','35.00','50.00','2',
+  ARRAY['https://images.pexels.com/photos/3806282/pexels-photo-3806282.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Mérignac','33','1','62','ressort-ar-clio-iii'),
+
+-- ======== CARROSSERIE (5 pièces) ========
+('d0000000-0000-0000-0000-000000000001','carrosserie',
+  'Capot avant — Renault Mégane III',
+  'Capot avant pour Renault Mégane III. Couleur blanc nacré, légère rayure bord droit.',
+  'correct','6200010079','180.00','280.00','1',
+  ARRAY['https://images.pexels.com/photos/3729464/pexels-photo-3729464.jpeg?auto=compress&cs=tinysrgb&w=800',
+        'https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Lyon','69','0','234','capot-megane-iii'),
+
+('d0000000-0000-0000-0000-000000000002','carrosserie',
+  'Aile avant droite — Peugeot 206',
+  'Aile avant droite pour Peugeot 206. Couleur rouge, bon état général, pas de rouille.',
+  'bon','7840L4','95.00','140.00','1',
+  ARRAY['https://images.pexels.com/photos/3729464/pexels-photo-3729464.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Paris','75','0','167','aile-av-d-206'),
+
+('d0000000-0000-0000-0000-000000000003','carrosserie',
+  'Pare-chocs arrière — VW Golf VI',
+  'Pare-chocs arrière complet avec feux intégrés pour VW Golf VI. Couleur gris métallisé.',
+  'correct','5K6807421','120.00','190.00','1',
+  ARRAY['https://images.pexels.com/photos/3729464/pexels-photo-3729464.jpeg?auto=compress&cs=tinysrgb&w=800',
+        'https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Mérignac','33','0','199','pare-chocs-ar-golf-vi'),
+
+('d0000000-0000-0000-0000-000000000001','carrosserie',
+  'Porte arrière gauche — Citroën C4 I',
+  'Portière arrière gauche pour Citroën C4 I. Couleur noire, vitres fonctionnelles, 1 petit choc.',
+  'correct','7002F1','145.00','200.00','1',
+  ARRAY['https://images.pexels.com/photos/3729464/pexels-photo-3729464.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Lyon','69','0','88','porte-ar-g-c4'),
+
+('d0000000-0000-0000-0000-000000000002','carrosserie',
+  'Rétroviseur extérieur gauche — BMW Série 1',
+  'Rétroviseur gauche complet avec dégivrage pour BMW Série 1 F20. Couleur noir brillant.',
+  'bon','51162990265','85.00','130.00','2',
+  ARRAY['https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Paris','75','1','156','retroviseur-g-serie1'),
+
+-- ======== ÉCLAIRAGE (3 pièces) ========
+('d0000000-0000-0000-0000-000000000003','eclairage',
+  'Optique feu arrière droit — Renault Clio III',
+  'Feu arrière droit pour Renault Clio III. LED fonctionnel, plastique intact.',
+  'bon','8200412854','55.00','85.00','2',
+  ARRAY['https://images.pexels.com/photos/3806248/pexels-photo-3806248.jpeg?auto=compress&cs=tinysrgb&w=800',
+        'https://images.pexels.com/photos/3806249/pexels-photo-3806249.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Mérignac','33','1','201','feu-ar-d-clio-iii'),
+
+('d0000000-0000-0000-0000-000000000001','eclairage',
+  'Bloc optique avant gauche — Peugeot 308 I',
+  'Phare avant gauche H7 pour Peugeot 308 I. Verre impeccable, moteur de correction OK.',
+  'bon','9659286680','110.00','160.00','1',
+  ARRAY['https://images.pexels.com/photos/3806248/pexels-photo-3806248.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Lyon','69','2','178','phare-av-g-308'),
+
+('d0000000-0000-0000-0000-000000000002','eclairage',
+  'Antibrouillard avant droit — Dacia Duster',
+  'Antibrouillard avant droit pour Dacia Duster I. Parfait état, ampoule incluse.',
+  'bon','261500062R','35.00','55.00','3',
+  ARRAY['https://images.pexels.com/photos/3806249/pexels-photo-3806249.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Paris','75','0','67','antibrouillard-duster'),
+
+-- ======== ÉCHAPPEMENT (3 pièces) ========
+('d0000000-0000-0000-0000-000000000003','echappement',
+  'Pot d''échappement arrière — Ford Focus II',
+  'Silencieux arrière pour Ford Focus II 1.6 TDCi. Pas de perforation, attaches neuves.',
+  'bon','1370382','75.00','110.00','1',
+  ARRAY['https://images.pexels.com/photos/3807277/pexels-photo-3807277.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Mérignac','33','1','89','pot-echappement-focus-ii'),
+
+('d0000000-0000-0000-0000-000000000001','echappement',
+  'Catalyseur — Toyota Yaris II',
+  'Catalyseur pour Toyota Yaris II 1.4 D-4D. Carcasse saine, pas de bruit de billes.',
+  'bon','178500D040','185.00','260.00','1',
+  ARRAY['https://images.pexels.com/photos/3807385/pexels-photo-3807385.jpeg?auto=compress&cs=tinysrgb&w=800',
+        'https://images.pexels.com/photos/3807277/pexels-photo-3807277.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Lyon','69','2','134','catalyseur-yaris-ii'),
+
+('d0000000-0000-0000-0000-000000000002','echappement',
+  'Collecteur d''échappement — Renault Mégane II 1.9 dCi',
+  'Collecteur d''échappement pour Mégane II 1.9 dCi. Pas de fissure, joints inclus.',
+  'correct','8200102758','95.00','145.00','1',
+  ARRAY['https://images.pexels.com/photos/3807385/pexels-photo-3807385.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Paris','75','1','56','collecteur-megane-ii-19'),
+
+-- ======== DIRECTION (3 pièces) ========
+('d0000000-0000-0000-0000-000000000003','direction',
+  'Crémaillère de direction — Peugeot 406',
+  'Crémaillère de direction assistée hydraulique pour Peugeot 406. Révisée, aucun jeu.',
+  'bon','9660021680','220.00','320.00','1',
+  ARRAY['https://images.pexels.com/photos/3807277/pexels-photo-3807277.jpeg?auto=compress&cs=tinysrgb&w=800',
+        'https://images.pexels.com/photos/4116224/pexels-photo-4116224.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Mérignac','33','3','145','cremaillere-406'),
+
+('d0000000-0000-0000-0000-000000000001','direction',
+  'Colonne de direction — Citroën Berlingo II',
+  'Colonne de direction pour Citroën Berlingo II. Articulée, fonctionne, 120 000 km.',
+  'correct','6920F2','85.00','130.00','1',
+  ARRAY['https://images.pexels.com/photos/4116224/pexels-photo-4116224.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Lyon','69','0','67','colonne-direction-berlingo-ii'),
+
+('d0000000-0000-0000-0000-000000000002','direction',
+  'Pompe direction assistée — BMW E90',
+  'Pompe de direction assistée hydraulique pour BMW Série 3 E90. Vérifiée, débit OK.',
+  'bon','32416785171','175.00','240.00','1',
+  ARRAY['https://images.pexels.com/photos/3807277/pexels-photo-3807277.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Paris','75','2','112','pompe-direction-e90'),
+
+-- ======== ROUES & PNEUS (3 pièces) ========
+('d0000000-0000-0000-0000-000000000003','roues-et-pneus',
+  'Jante aluminium 16 pouces — Renault Mégane III',
+  'Jante alliage 16 pouces 6.5J ET50 pour Renault Mégane III. Pas d''impact, propre.',
+  'bon','403004EA0A','65.00','95.00','4',
+  ARRAY['https://images.pexels.com/photos/1545743/pexels-photo-1545743.jpeg?auto=compress&cs=tinysrgb&w=800',
+        'https://images.pexels.com/photos/3806282/pexels-photo-3806282.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Mérignac','33','0','223','jante-alu-16-megane-iii'),
+
+('d0000000-0000-0000-0000-000000000001','roues-et-pneus',
+  'Moyeu de roue avant — Citroën C4',
+  'Moyeu avant avec roulement intégré pour Citroën C4 I. Roulement silencieux.',
+  'bon','374897','55.00','80.00','2',
+  ARRAY['https://images.pexels.com/photos/1545743/pexels-photo-1545743.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Lyon','69','2','88','moyeu-av-c4'),
+
+('d0000000-0000-0000-0000-000000000002','roues-et-pneus',
+  'Roue de secours galette 17 pouces — VW Passat',
+  'Roue de secours galette 17 pouces T125/70 R17 pour VW Passat. Jamais utilisée.',
+  'bon','3C0601027','75.00',NULL,'1',
+  ARRAY['https://images.pexels.com/photos/1545743/pexels-photo-1545743.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Paris','75','0','44','roue-secours-passat'),
+
+-- ======== TRANSMISSION (3 pièces) ========
+('d0000000-0000-0000-0000-000000000003','transmission',
+  'Arbre de transmission avant gauche — Renault Clio III',
+  'Arbre de transmission avant gauche pour Clio III. Soufflets neufs, pas de jeu côté intérieur.',
+  'bon','8200507558','90.00','135.00','1',
+  ARRAY['https://images.pexels.com/photos/3807277/pexels-photo-3807277.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Mérignac','33','2','134','arbre-transmission-av-g-clio-iii'),
+
+('d0000000-0000-0000-0000-000000000001','transmission',
+  'Différentiel arrière — BMW X3 F25',
+  'Différentiel arrière complet pour BMW X3 F25 xDrive. Récupéré à 140 000 km. Silencieux.',
+  'bon','33107609452','480.00','680.00','1',
+  ARRAY['https://images.pexels.com/photos/4116224/pexels-photo-4116224.jpeg?auto=compress&cs=tinysrgb&w=800',
+        'https://images.pexels.com/photos/3807277/pexels-photo-3807277.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Lyon','69','3','167','differentiel-ar-x3-f25'),
+
+('d0000000-0000-0000-0000-000000000002','transmission',
+  'Soufflet de cardan — Peugeot 308',
+  'Kit soufflet de cardan (côté roue) pour Peugeot 308 I. Contient graisse et colliers.',
+  'bon','3272F7','20.00','32.00','5',
+  ARRAY['https://images.pexels.com/photos/3807277/pexels-photo-3807277.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Paris','75','0','56','soufflet-cardan-308'),
+
+-- ======== REFROIDISSEMENT (3 pièces) ========
+('d0000000-0000-0000-0000-000000000003','refroidissement',
+  'Ventilateur de refroidissement — Renault Scénic II',
+  'Motoventilateur avec son support pour Renault Scénic II 1.9 dCi. Moteur silencieux, 2 vitesses.',
+  'bon','8200152912','65.00','95.00','1',
+  ARRAY['https://images.pexels.com/photos/3807277/pexels-photo-3807277.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Mérignac','33','2','78','motoventilateur-scenic-ii'),
+
+('d0000000-0000-0000-0000-000000000001','refroidissement',
+  'Échangeur thermique — Audi A3 8P',
+  'Intercooler (échangeur air-air) pour Audi A3 8P 2.0 TDI. Pas de fuite, ailettes propres.',
+  'bon','1K0145803','95.00','145.00','1',
+  ARRAY['https://images.pexels.com/photos/3807385/pexels-photo-3807385.jpeg?auto=compress&cs=tinysrgb&w=800',
+        'https://images.pexels.com/photos/3807277/pexels-photo-3807277.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Lyon','69','2','112','echangeur-a3-8p'),
+
+('d0000000-0000-0000-0000-000000000002','refroidissement',
+  'Pompe à eau — Mercedes Classe C W204',
+  'Pompe à eau pour Mercedes Classe C W204 220 CDI. Palier sans jeu, joint intact.',
+  'bon','A6512000501','85.00','130.00','1',
+  ARRAY['https://images.pexels.com/photos/3807277/pexels-photo-3807277.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Paris','75','1','89','pompe-eau-w204'),
+
+-- ======== INTÉRIEUR (3 pièces) ========
+('d0000000-0000-0000-0000-000000000003','interieur',
+  'Siège conducteur — Renault Mégane III',
+  'Siège conducteur tissu gris pour Renault Mégane III. Glissières fonctionnelles, pas de déchirure.',
+  'correct','897150001R','120.00','180.00','1',
+  ARRAY['https://images.pexels.com/photos/1007410/pexels-photo-1007410.jpeg?auto=compress&cs=tinysrgb&w=800',
+        'https://images.pexels.com/photos/120049/pexels-photo-120049.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Mérignac','33','0','156','siege-conducteur-megane-iii'),
+
+('d0000000-0000-0000-0000-000000000001','interieur',
+  'Tableau de bord complet — Citroën C4 I',
+  'Tableau de bord complet couleur grise pour Citroën C4 I. Pas de cassure, aérations OK.',
+  'correct','9680583577','180.00','260.00','1',
+  ARRAY['https://images.pexels.com/photos/1007410/pexels-photo-1007410.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Lyon','69','0','134','tableau-bord-c4-i'),
+
+('d0000000-0000-0000-0000-000000000002','interieur',
+  'Combiné compteur — VW Golf V',
+  'Compteur de vitesse / combiné instruments pour VW Golf V 1.9 TDI. Remis à zéro possible.',
+  'bon','1K0920851','145.00','210.00','1',
+  ARRAY['https://images.pexels.com/photos/1007410/pexels-photo-1007410.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Paris','75','1','189','combine-compteur-golf-v'),
+
+-- ======== FILTRES (3 pièces) ========
+('d0000000-0000-0000-0000-000000000003','filtres',
+  'Filtre à particules FAP — Peugeot 308 1.6 HDi',
+  'FAP d''origine pour Peugeot 308 I 1.6 HDi 110cv. Faible kilométrage, pas de défaut.',
+  'bon','1731P7','290.00','420.00','1',
+  ARRAY['https://images.pexels.com/photos/3807385/pexels-photo-3807385.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Mérignac','33','2','201','fap-308-16hdi'),
+
+('d0000000-0000-0000-0000-000000000001','filtres',
+  'Boîtier filtre à huile — Mercedes W204',
+  'Boîtier de filtre à huile complet pour Mercedes Classe C W204 220 CDI.',
+  'bon','A6511800110','45.00','70.00','2',
+  ARRAY['https://images.pexels.com/photos/3807385/pexels-photo-3807385.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Lyon','69','1','67','boitier-filtre-huile-w204'),
+
+('d0000000-0000-0000-0000-000000000002','filtres',
+  'Boîtier filtre à carburant — Renault Laguna II',
+  'Boîtier filtre gasoil pour Renault Laguna II 1.9 dCi. Chauffage intact, raccords OK.',
+  'bon','8200543994','35.00','55.00','2',
+  ARRAY['https://images.pexels.com/photos/3807385/pexels-photo-3807385.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Paris','75','0','45','boitier-filtre-gasoil-laguna'),
+
+-- ======== ACCESSOIRES (3 pièces) ========
+('d0000000-0000-0000-0000-000000000003','accessoires',
+  'Galerie de toit — Citroën Berlingo II',
+  'Barres de toit longitudinales d''origine pour Citroën Berlingo II. Charge max 50 kg.',
+  'bon','1607813880','75.00','110.00','1',
+  ARRAY['https://images.pexels.com/photos/3729464/pexels-photo-3729464.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Mérignac','33','0','89','galerie-toit-berlingo-ii'),
+
+('d0000000-0000-0000-0000-000000000001','accessoires',
+  'Attelage remorque — Peugeot 3008 I',
+  'Attelage démontable avec faisceau électrique 7 broches pour Peugeot 3008 I.',
+  'bon','1611578980','145.00','220.00','1',
+  ARRAY['https://images.pexels.com/photos/3729464/pexels-photo-3729464.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Lyon','69','1','112','attelage-3008-i'),
+
+('d0000000-0000-0000-0000-000000000002','accessoires',
+  'Coffre de toit — universel 400L',
+  'Coffre de toit rigide 400L avec fixations universelles. Clés fournies, serrure OK.',
+  'correct',NULL,'95.00','150.00','1',
+  ARRAY['https://images.pexels.com/photos/3729464/pexels-photo-3729464.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Paris','75','0','67','coffre-toit-400l'),
+
+-- ======== ÉLECTRICITÉ (3 pièces supplémentaires) ========
+('d0000000-0000-0000-0000-000000000003','electricite',
+  'Calculateur moteur ECU — Renault Clio III 1.5 dCi',
+  'Calculateur moteur d''origine pour Clio III 1.5 dCi 85. Testé, codage possible.',
+  'bon','8200399038','220.00','320.00','1',
+  ARRAY['https://images.pexels.com/photos/3807385/pexels-photo-3807385.jpeg?auto=compress&cs=tinysrgb&w=800',
+        'https://images.pexels.com/photos/4489126/pexels-photo-4489126.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Mérignac','33','1','178','ecu-clio-iii-15dci'),
+
+('d0000000-0000-0000-0000-000000000001','electricite',
+  'Démarreur — Volkswagen Golf V 1.9 TDI',
+  'Démarreur 1.7 kW pour VW Golf V 1.9 TDI 105. Testé, démarre franchement.',
+  'bon','02M911023','95.00','145.00','1',
+  ARRAY['https://images.pexels.com/photos/4489126/pexels-photo-4489126.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Lyon','69','2','134','demarreur-golf-v-19tdi'),
+
+('d0000000-0000-0000-0000-000000000002','electricite',
+  'Batterie 70Ah — Peugeot 407 2.0 HDi',
+  'Batterie 70Ah 680A originale pour Peugeot 407 2.0 HDi. Capacité correcte testée.',
+  'correct','5600SN','55.00','85.00','1',
+  ARRAY['https://images.pexels.com/photos/4489126/pexels-photo-4489126.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Paris','75','0','89','batterie-407-20hdi'),
+
+-- ======== MOTEUR supplémentaires ========
+('d0000000-0000-0000-0000-000000000003','moteur',
+  'Culasse complète — Renault Mégane III 1.5 dCi',
+  'Culasse refaite (rodage soupapes) pour Renault Mégane III 1.5 dCi 110. Plaquette plan incluse.',
+  'bon','7701478958','380.00','550.00','1',
+  ARRAY['https://images.pexels.com/photos/3807277/pexels-photo-3807277.jpeg?auto=compress&cs=tinysrgb&w=800',
+        'https://images.pexels.com/photos/3807385/pexels-photo-3807385.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Mérignac','33','3','267','culasse-megane-iii-15dci'),
+
+('d0000000-0000-0000-0000-000000000001','moteur',
+  'Injecteur diesel — BMW 320d E90',
+  'Injecteur Bosch pour BMW 320d E90 184cv. Débits contrôlés, spray parfait.',
+  'bon','0445116029','185.00','280.00','1',
+  ARRAY['https://images.pexels.com/photos/3807385/pexels-photo-3807385.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Lyon','69','2','198','injecteur-320d-e90'),
+
+('d0000000-0000-0000-0000-000000000002','moteur',
+  'Vilebrequin — Citroën C5 2.0 HDi',
+  'Vilebrequin pour Citroën C5 2.0 HDi 138. Paliers rectifiés, prêt à remonter.',
+  'bon','0135EX','450.00','650.00','1',
+  ARRAY['https://images.pexels.com/photos/3807277/pexels-photo-3807277.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  'Paris','75','3','134','vilebrequin-c5-20hdi')
+
+) AS s(seller_id, category_slug, titre, description, etat, reference_oem, prix, prix_compare, stock, photos, ville, localisation, garantie_mois, vues, slug)
+JOIN public.categories c ON c.slug = s.category_slug
+ON CONFLICT DO NOTHING;
