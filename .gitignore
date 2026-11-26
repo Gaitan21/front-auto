@@ -3,7 +3,16 @@
 # dependencies
 /node_modules
 /.pnp
+<<<<<<< HEAD
 .pnp.js
+=======
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+>>>>>>> e16785a9663ad2dfa1d76b0ce1bc001c03cb8a62
 
 # testing
 /coverage
@@ -23,10 +32,18 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+<<<<<<< HEAD
 
 # local env files
 .env
 .env*.local
+=======
+.pnpm-debug.log*
+
+# local env files
+.env*.local
+.env
+>>>>>>> e16785a9663ad2dfa1d76b0ce1bc001c03cb8a62
 
 # vercel
 .vercel
@@ -35,4 +52,12 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+<<<<<<< HEAD
 .vercel
+=======
+# cache
+.cache
+.eslintcache
+.turbo
+.swc
+>>>>>>> e16785a9663ad2dfa1d76b0ce1bc001c03cb8a62
